@@ -517,7 +517,7 @@ document.querySelectorAll('section[id]').forEach(s=>navObs.observe(s));
 (function(){
   /* The backend is the team's Tableau workbook. To point at a different published copy, change these two lines. */
   var TABLEAU_EMBED = 'https://public.tableau.com/views/B04-Sephora-Skincare-Pulse/Pulse';
-  var TABLEAU_PAGE  = 'https://public.tableau.com/app/profile/dylan.rubinstein/viz/B04-Sephora-Skincare-Pulse/Pulse';
+  var TABLEAU_PAGE  = 'https://us-east-1.online.tableau.com/#/site/msbafall2026/views/B04-Sephora-Skincare-Pulse/Pulse';   /* graded copy on the MSBA Fall 2026 Tableau Cloud site (sign-in required) */
   var VIZ_W = 1300, VIZ_H = 850;            /* dashboard is 1300 x 820, plus Tableau's tab strip */
   var el = function(id){ return document.getElementById(id); };
   var bk = el('bk'), stage = el('bkStage'), fitBox = el('bkFit'), frame = null, lastFocus = null;
