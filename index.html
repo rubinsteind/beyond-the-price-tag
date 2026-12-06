@@ -226,7 +226,7 @@ footer a{color:var(--mute)}
     <p class="lead">Premium buys a <b>little</b> more love, not a lot.</p>
     <div class="duo">
       <div class="panel"><p class="ct">Average stars by price band</p><svg id="bandRating" viewBox="0 0 420 220" role="img" aria-label="Average rating by price band"></svg></div>
-      <div class="panel"><p class="ct">Share of products that are proven performers</p><svg id="bandProven" viewBox="0 0 420 220" role="img" aria-label="Proven performer share by price band"></svg></div>
+      <div class="panel"><p class="ct">Share of products with 100+ reviews that are proven performers</p><svg id="bandProven" viewBox="0 0 420 220" role="img" aria-label="Proven performer share by price band"></svg></div>
     </div>
   </div></div>
   <div class="ep" id="ep2"><div class="num">02</div><div>
@@ -293,7 +293,7 @@ footer a{color:var(--mute)}
     <div class="take"><div class="n">1</div><b>Don't sell premium as "better"</b><span>$60+ beats under $25 by only 0.08★.</span></div>
     <div class="take"><div class="n">2</div><b>Feature budget heroes</b><span>32 proven performers cost under $25.</span></div>
     <div class="take"><div class="n">3</div><b>Watch growth spurts</b><span>Ratings fell to 4.21★ in the 2020 boom.</span></div>
-    <div class="take"><div class="n">4</div><b>Lean on Sephora's edge</b><span>19 of 25 shared brands rate higher here than on Amazon.</span></div>
+    <div class="take"><div class="n">4</div><b>Trust Sephora's own reviews</b><span>19 of 25 shared brands rate higher here than on Amazon.</span></div>
     <div class="take"><div class="n">5</div><b>Fix complaints, not prices</b><span>Price barely tracks rating (r = 0.09).</span></div>
   </div>
   <details><summary>Limits of this data</summary>
@@ -363,14 +363,14 @@ function pack(p){const [body,cap]=TINTS[hash(p[1]+p[2])%TINTS.length],k=kind(p),
   return `<svg viewBox="0 0 100 100" aria-hidden="true">${sh}${S[k]}</svg>`}
 
 /* episode 1: price bands (full data, all reviews) */
-const BANDN=['Under $25','$25 – $59.99','$60 or more'],BR=[4.251,4.304,4.336],BP=[9.0,17.8,19.7];
+const BANDN=['Under $25','$25 – $59.99','$60 or more'],BR=[4.251,4.304,4.336],BP=[15.5,24.8,33.0];
 function bars(id,vals,lo,hi,fmtv,colors){const s=$(id),W=420,H=220,b=30,t=24,bw=90,g=(W-3*bw)/4;let o='';
   vals.forEach((v,i)=>{const h=(v-lo)/(hi-lo)*(H-b-t),x=g+i*(bw+g),y=H-b-h;
     o+=`<rect x="${x}" y="${H-b}" width="${bw}" height="0" rx="5" fill="${colors[i]}"><animate attributeName="height" to="${h}" dur=".8s" fill="freeze" begin="indefinite"/><animate attributeName="y" to="${y}" dur=".8s" fill="freeze" begin="indefinite"/></rect>`+
        `<text x="${x+bw/2}" y="${y-8}" text-anchor="middle" style="fill:#f5eef1;font:700 16px Inter,system-ui,sans-serif">${fmtv(v)}</text><text x="${x+bw/2}" y="${H-10}" text-anchor="middle">${BANDN[i]}</text>`});
   s.innerHTML=o+`<line x1="0" x2="${W}" y1="${H-b}" y2="${H-b}" stroke="#3a2630"/>`}
 bars('bandRating',BR,4.0,4.4,v=>v.toFixed(2)+'★',['#f7b5cf','#ff8db3','#ff4f8b']);
-bars('bandProven',BP,0,22,v=>Math.round(v)+'%',['#8a6d20','#c49a2e','#f2c14e']);
+bars('bandProven',BP,0,36,v=>v.toFixed(1)+'%',['#8a6d20','#c49a2e','#f2c14e']);
 const animObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('animate').forEach(a=>{try{a.beginElement()}catch(_){}});animObs.unobserve(e.target)}}),{threshold:.4});
 ['bandRating','bandProven'].forEach(i=>animObs.observe($(i)));
 
@@ -444,9 +444,9 @@ const lets=P.filter(p=>p[3]>=60&&p[4]>=100&&!mini(p)).sort((a,b)=>a[5]-b[5]).sli
 $('letRow').innerHTML=lets.map(p=>card(p,`<span>${fmt(p[4])} reviews</span><span class="down">${p[5].toFixed(2)}★</span>`)).join('');
 
 /* brands */
-(function(){const B=[...D.brands].filter(b=>b[3]>=30).sort((a,b)=>(b[2]-b[4])-(a[2]-a[4])),W=900,H=300,l=8,r=8,t=26,b=78,bw=(W-l-r)/B.length,mx=Math.max(...B.map(x=>Math.abs(x[2]-x[4]))),z=t+(H-t-b)*mx/(2*mx),ys=v=>v/mx*(H-t-b)/2;
+(function(){const BRNAME={};P.forEach(p=>{BRNAME[p[1].toLowerCase()]=p[1]});const B=[...D.brands].filter(b=>b[3]>=30).sort((a,b)=>(b[2]-b[4])-(a[2]-a[4])),W=900,H=300,l=8,r=8,t=26,b=78,bw=(W-l-r)/B.length,mx=Math.max(...B.map(x=>Math.abs(x[2]-x[4]))),z=t+(H-t-b)*mx/(2*mx),ys=v=>v/mx*(H-t-b)/2;
   let o=`<line x1="${l}" x2="${W-r}" y1="${z}" y2="${z}" stroke="#5a3a48"/>`;
-  B.forEach((x,i)=>{const g=x[2]-x[4],cx=l+i*bw+bw/2,h=ys(Math.abs(g)),nm=x[0].replace(/\b\w/g,c=>c.toUpperCase());
+  B.forEach((x,i)=>{const g=x[2]-x[4],cx=l+i*bw+bw/2,h=ys(Math.abs(g)),nm=BRNAME[x[0]]||x[0].replace(/(^|[\s.\-&+])\w/g,c=>c.toUpperCase());
     o+=`<rect x="${cx-bw*.35}" y="${g>=0?z-h:z}" width="${bw*.7}" height="${Math.max(1,h)}" rx="3" fill="${g>=0?'#ff4f8b':'#f7b5cf'}"><title>${esc(nm)}: Sephora ${x[2]}★ vs Amazon ${x[4]}★</title></rect>`+
        `<text transform="translate(${cx+4},${H-b+10}) rotate(-55)" text-anchor="end" style="font-size:11px">${esc(nm)}</text>`});
   o+=`<text x="${l}" y="14">Sephora minus Amazon, stars (same brand)</text>`;
